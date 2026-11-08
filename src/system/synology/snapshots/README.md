@@ -28,10 +28,11 @@ more changes to files so just disable it.
    2. Shift select all supported shared folders and click `Settings`
    3. Select the `Schedule` tab
       1. Check `Enable snapshot schedule`
-      4. Set `Select days` to `Daily`
-      5. Set `Frequency` to `Every day`
+      4. For `Days to take snapshots` select all
+      5. Set `First snapshot time on scheduled days` to `00:00`
+      5. Set `Interval to take snapshots` to `Once per day`
    4. Select the `Retention` tab
-      1. Check `Enable retention policy`
+      1. Click the `Enable` button to enable retention polices
       2. Check `Advanced retention policy`
       3. Check `Keep all snapshots for` and set to `1 days`
       4. Check `Keep the latest snapshot of the hour for` and set to `24 hours`

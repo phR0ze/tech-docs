@@ -11,21 +11,29 @@ to feature parity.
 * Web: login, 
 
 ### Quick links
-* [.. up dir](../README.md)
+* [.. up dir](..)
 * [Overview](#overview)
   * [Server Install](#server-install)
   * [Init Configs](#init-configs)
   * [Jellyfin Media Player](#jellyfin-media-player)
+  * [Jellyfin MPV Shim](#jellyfin-mpv-shim)
 * [Media Management](#media-management)
-  * [Organization](#origanization)
+  * [Organization](#organization)
   * [Add Movies Library](#add-movies-library)
   * [Add Shows Library](#add-shows-library)
   * [Manually update](#manually-update)
+* [Subtitles](#subtitles)
+  * [Automatic downloads](#automatic-downloads)
 * [User Management](#user-management)
-* [Hardware Acceleration](#hardware-acceleration)
+  * [Family account](#family-account)
+* [Hardware acceleration](#hardware-acceleration)
+  * [Nvidia NVENC](#nvidia-nvenc)
 * [Plugins](#plugins)
-* [General Configuration](#general-configuration)
+  * [Add 3rd-party Repos](#add-3rd-party-repos)
+  * [Plugins to install](#plugins-to-install)
+* [General configuration](#general-configuration)
 * [Upgrade](#upgrade)
+  * [Make a backup](#make-a-backup)
 * [Troubleshooting](#troubleshooting)
   * [Stuttering playback after a server upgrade](#stuttering-playback-after-a-server-upgrade)
 
@@ -51,7 +59,6 @@ environment.systemPackages = [
   pkgs.jellyfin-web           # Jellyfin web client
   pkgs.jellyfin-ffmpeg        # Jellyfin codecs bundle
   pkgs.jellyfin-media-player  # Crossplatform desktop client similar to Plex Media Player
-  pkgs.kodiPackages.jellyfin  # Kodi add-on that combines the best of Kodi w/Jellyfin backend
 ];    
 ```
 
@@ -99,75 +106,6 @@ features.
       Exec=bash -c "sleep 5 && ${pkgs.jellyfin-mpv-shim}/bin/jellyfin-mpv-shim"
     '';
    ```
-
-## Kodi and Jellyfin are better together
-Many tech enthusiasts will have installed Kodi and setup a SMB or NFS share to view their media on a 
-PC or two in their home. This is great for simple playback; however for the initiated you'll soon 
-find that the meta data around the media such as favorites or tracking watched status will be out of 
-sync with other Kodi clients because Kodi does everything locally. This is where Jellyfin shines. It 
-will give you a central media library with file access similar to NFS or SMB but also with 
-centralized meta data tracking to keep all your Kodi instances in sync.
-
-**References**
-* [Kodi Jellyfin repo](https://jellyfin.org/docs/general/clients/kodi/#install-add-on-repository)
-
-The `Jellyfin for Kodi Add-on` syncs metadata from selected Jellyfin libraries into the local Kodi 
-database. This has the effect of making interacting with it feel very much like a vanilla Kodi with 
-local media. Syncing may take a bit of extra time on first boot but is mostly in teh background while 
-Kodi is running.
-
-The `JellyCon` add-on behaves more like a standard Kodi streaming add-on. Media is accessed primarily 
-by going through the Add-ons > JellyCon menu and isn't as integrated and doesn't sync all the meta 
-data locally like the full official add-on.
-
-### Install Kodi Sync Queue
-Jellyfin recommends installing the `Kodi Sync Queue` on the Jellyfin server to keep your media 
-libraries up to date with Kodi plays.
-
-### Install Jellyfin for Kodi
-On the Kodi side we can follow the [Jellyfin instructions](https://jellyfin.org/docs/general/clients/kodi#install-add-on-repository)
-to add a new Jellyfin repo and the Jellyfin add-on. Once Jellyfin is configured as the backend for 
-Kodi, Kodi will also become a supported Google Cast option from your mobile app or web app to be 
-controlled.
-
-1. Download the Kodi repo to your Kodi system
-   ```bash
-   $ wget https://kodi.jellyfin.org/repository.jellyfin.kodi.zip
-   ```
-2. Launch Kodi and navigate to `Add-ons >Enter add-on browser`
-3. Choose `Install from zip file` and choose the downloaded file
-   1. First enable `Unknown Sources`
-4. Navigate to `Install from repository >Kodi Jellyfin Addons >Video add-ons`
-5. Choose `Jellyfin` and click `Install`
-6. Accept the automatically discovered server and sign-in
-7. Choose `Add-on(default)` for `Playback mode`
-   * **WARNING** Jellfin documentation says `Native (direct)` is no longer functioning
-8. Select all the libraries to add
-
-Note: to get access to different Jellyfin accounts you need to create different Kodi profiles per 
-account and install the plugin and so forth for each account. This will then show the media as 
-desired such as parental controls.
-
-### Kodi create profiles
-It is useful for a family to have a few different profiles to filter content to appropriate age 
-levels e.g. `Adult`, `Teen`, `Child`.
-
-1. Create `child` profile
-2. For a child its best to change `Lock preferences`
-   1. **WARNING** come back and do this after you create the profile and enable Jellyfin
-   2. Leave `Profile lock` as `Disabled` so that no login is needed
-   3. Uncheck all features but `videos`, `music`, `pictures`
-2. Ensure you set the `Media info` and `Media sources` at the bottom to `Separate` this will give the 
-   new provile a separate isolated space from the other profiles to show different content
-3. Choose both `Start fresh` options
-4. Login with new user
-5. Configure Jellyfin backend
-   1. Navigate to `Settings >Add-ons >Add-on browser >My add-ons >Video add-ons >Jellyfin`
-   2. Click `Enable` then `Open`
-   3. Jellyfin will then automatically popup an server connection modal
-   4. Select or enter your server and credentials for the account
-   5. Choose `Add-on (default)` and select the appropriate libraries e.g. `All`
-      * **WARNING** you have to actually click `All` even though its highlighted to select it
 
 ## Media Management
 Generally it is best practice to separate our your media from the metadata. There are a couple of 
@@ -274,18 +212,65 @@ Note: I had to add the `yellyfin` user to the `users` group then remount my medi
 3. Manually `Edit images` to the correct ones
 4. Hold down shift and hit refresh of the browser window to see the results
 
+## Subtitles
+Jellyfin plays subtitles that are embedded in the media container (e.g. `mkv`) or stored as
+external sidecar files next to the media e.g. `Movie (2020).en.srt`. Jellyfin has no subtitle
+source of its own, so to fetch missing subtitles you need a subtitle provider plugin. The
+official `Open Subtitles` plugin is the usual choice.
+
+**References**
+* [Jellyfin subtitles docs](https://jellyfin.org/docs/general/server/media/external-files/)
+* [OpenSubtitles.com](https://www.opensubtitles.com/)
+
+### Automatic downloads
+Once a provider is configured on a library, Jellyfin searches for subtitles when it scans in
+new media. A scheduled task also fills in anything that is still missing.
+
+1. Create a free account at [opensubtitles.com](https://www.opensubtitles.com/)
+   * Free accounts have a daily download limit, which is enough for a home library if you
+     only select the languages you need
+2. Install the plugin
+   1. Navigate to `Dashboard >Plugins >Catalog`
+   2. Select the `All` filter then `Subtitles`
+   3. Choose `Open Subtitles` and click `Install`
+   4. Restart the server
+      ```bash
+      $ sudo systemctl restart jellyfin
+      ```
+3. Configure the plugin
+   1. Navigate back to `Dashboard >Plugins`
+   2. Click `Open Subtitles` then `Settings` on the right
+   3. Enter your OpenSubtitles `Username` and `Password`
+   4. Click `Save`
+4. Enable subtitle downloads on each library
+   1. Navigate to `Dashboard >Libraries >Libraries`, open the library's `...` menu and
+      choose `Manage library`
+   2. Under `Subtitle downloads` check the languages you want e.g. `English`
+   3. Under `Subtitle downloaders` check `Open Subtitles`
+   4. Check `Only download subtitles that are a perfect match` so the timing matches
+   5. Check `Skip if the video already contains embedded subtitles`
+   6. Check `Save subtitles into media folders` if Jellyfin has write access to your media
+   7. Click `OK`
+5. Backfill your existing media
+   1. Navigate to `Dashboard >Scheduled Tasks`
+   2. Run `Download missing subtitles`. It also runs on a schedule after that, so you can adjust
+      the trigger to suit your daily download limit
+
+To fetch subtitles for a single item, open its `...` menu and choose `Edit subtitles`. Then
+search by language and choose a result to download it.
+
 ## User Management
 Each user has a user profile which can be configured by the administrator to control:
 * Access to libraries
 * Access to media by ratings
 
-### child account
-By creating a separate child account we can:
+### Familiy account
+By creating a separate family account we can:
 
 * limit to PG or better content
 * limit access to only approved devices
 * remove server modification options
-* block content with the `adult` tag
+* block content by rating or with the `adult` tag
 
 ## Hardware acceleration
 Really this would only be useful for stream to phones or TVs as all PCs can play most any formats.

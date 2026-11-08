@@ -6,12 +6,11 @@ on par with the public cloud conglomerates.
 ### Quick links
 - [.. up dir](../README.md)
 - [Overview](#overview)
-  - [Quick Portainer Deploy](#quick-portainer-deploy)
   - [First run setup](#first-run-setup)
   - [First impressions](#first-impressions)
 - [Install Nextcloud](#install-nextcloud)
 - [Upgrade Nextcloud](#upgrade-nextcloud)
-
+- [Mobile App](#mobile-app)
 - [Nextcloud Apps](#nextcloud-apps)
   - [Dashboard](#dashboard)
   - [Files](#files)
@@ -35,18 +34,11 @@ Note: I'm testing with ***Nextcloud Hub 26***
 * [linuxserver/nextcloud](https://docs.linuxserver.io/images/docker-nextcloud/)
 * [Timezone list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 
-### Quick Portainer Deploy
-1. Select `Nextcloud` from your `Templates >Application` list
-2. Ensure that `TZ` is set to a value e.g. `America/Boise`
-3. Set a `DATABASE_PASSWORD` e.g. `insecure`
-4. Set a `MYSQL_ROOT_PASSWORD` e.g. `insecure`
-5. Set a `PORT` e.g. `443`
-6. Click `Deploy the stack`
-
 ### First run setup
-Navigate to your new Nextcloud instance e.g. `https://localhost:443`
+Navigate to your new Nextcloud instance e.g. `https://nextcloud.example.com`
 
-1. Set your admin credentials
+1. Login with your admin credentials
+   * Username is `admin` by default
 2. Under `Storage & database`
    1. Set `Data folder` to `/data`
 3. Under `Database configuration`
@@ -163,6 +155,9 @@ Instructions are for Nextcloud All In One (AIO)
 
 **References**
 - [TechHut upgrade guide to Hub 26](https://www.youtube.com/watch?v=6wMeL9xlzag)
+
+## Mobile App
+
 
 ## Nextcloud Apps
 Under the user options there is a `+ Apps` where you can add additional apps

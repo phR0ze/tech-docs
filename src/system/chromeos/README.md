@@ -10,6 +10,10 @@ General configuration reference for ChromeOS devices.
   - [Installing Android apps](#installing-android-apps)
     - [From the Play Store](#from-the-play-store)
     - [Sideloading an APK](#sideloading-an-apk)
+  - [Linux apps](#linux-apps)
+    - [Enable the Linux development environment](#enable-the-linux-development-environment)
+    - [Install Kdenlive](#install-kdenlive)
+    - [Share media with Kdenlive](#share-media-with-kdenlive)
 - [Remote Desktop](#remote-desktop)
   - [Chrome Remote Desktop](#chrome-remote-desktop)
     - [Install Chrome Remote Desktop](#install-chrome-remote-desktop)
@@ -45,6 +49,86 @@ enabling full developer mode.
 4. Enable installs from the app you'll use to open the APK, e.g. `Files`
 5. Download or copy the `.apk` file into the `Files` app
 6. Open the `.apk` from `Files` and confirm the install prompt
+
+### Linux apps
+ChromeOS runs Linux apps through the ***Linux development environment*** (aka `Crostini`), a
+Debian container inside a lightweight VM. It doesn't require developer mode, and Linux GUI apps show
+up in the launcher alongside ChromeOS apps. The steps below install
+[Kdenlive](https://kdenlive.org), a free, open source video editor from `KDE`.
+
+**Note:** video editing is CPU, RAM, and disk heavy. Kdenlive works best with at least `8 GB` of
+RAM. On managed (work/school) devices, an administrator may have disabled Linux.
+
+#### Enable the Linux development environment
+1. Open `Settings > About ChromeOS > Developers`
+2. Next to `Linux development environment` click `Set up`
+3. Choose a username and set the disk size to at least `10 GB`
+4. Click `Install` and wait for the `Terminal` window to open
+
+#### Install Kdenlive
+1. Update the container:
+   ```bash
+   sudo apt update
+   sudo apt upgrade -y
+   ```
+2. Install Flatpak and add the Flathub repo:
+   ```bash
+   sudo apt install -y flatpak
+   sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+   ```
+3. Install Kdenlive:
+   ```bash
+   sudo flatpak install -y flathub org.kde.kdenlive
+   ```
+4. Force Kdenlive to use X11 instead of Wayland:
+   ```bash
+   sudo flatpak override --socket=x11 --nosocket=wayland --env=QT_QPA_PLATFORM=xcb org.kde.kdenlive
+   ```
+   * Without this Kdenlive crashes on startup with `The Wayland connection broke. Did the Wayland
+     compositor die?` as the ChromeOS Wayland bridge can't handle it
+   * The Flatpak only gets X11 access when Wayland is unavailable, so `--nosocket=wayland` and
+     `--socket=x11` are both needed, otherwise it fails with `qt.qpa.xcb: could not connect to
+     display`
+5. Restart Linux so Kdenlive appears in the launcher: right click `Terminal` in the shelf, choose
+   `Shut down Linux`, then relaunch it
+6. Open `Terminal` first to start Linux, then launch `Kdenlive` from the `Linux apps` folder in the
+   launcher
+   * **Note:** starting with ChromeOS 143, new Linux environments use a ***containerless*** design
+     by default, and Linux app icons in the launcher may do nothing at all (not just Kdenlive). If
+     that happens, launch it from `Terminal` instead:
+     ```bash
+     flatpak run org.kde.kdenlive
+     ```
+
+Update it later with:
+```bash
+sudo flatpak update -y
+```
+
+#### Share media with Kdenlive
+Linux can't see your ChromeOS files until you share them. Sharing works per folder, so share the
+folder holding your footage rather than all of `My files`.
+
+1. Open the `Files` app and navigate to the folder, e.g. `My files > Videos`
+2. Right click the folder and choose `Share with Linux`
+3. Verify Linux can see it from `Terminal`:
+   ```bash
+   ls -lah ~/MyFiles/Videos
+   ```
+   * On ***containerless*** Linux (ChromeOS 143+) shared folders appear under `~/MyFiles/`
+   * On the older container based Linux they appear under `/mnt/chromeos/MyFiles/` instead
+   * Google Drive folders can be shared the same way and appear under `GoogleDrive/MyDrive/`
+4. In Kdenlive, add clips from that folder with `Project > Add Clip or Folder...`
+5. Render into the same shared folder so the finished video shows up in `Files` and large files stay
+   off the Linux disk
+
+Going the other way, the Linux home directory is always visible in the `Files` app as `Linux files`.
+
+To stop sharing a folder, open `Settings > About ChromeOS > Developers > Linux development
+environment > Manage shared folders`.
+
+To record voice overs, enable `Settings > About ChromeOS > Developers > Linux development
+environment > Allow Linux to access your microphone`.
 
 ## Remote Desktop
 

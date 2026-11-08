@@ -17,6 +17,11 @@ comes with a Web interface as well as a mobile app.
 * [Photo curation](#photo-curation)
   * [Questions and Answers](#questions-and-answers)
   * [Curation process](#curation-process)
+* [Exposing over Pangolin](#exposing-over-pangolin)
+  * [Caddy proxy and Pangolin resource](#caddy-proxy-and-pangolin-resource)
+  * [DSM configuration](#dsm-configuration)
+  * [Photos only portal](#photos-only-portal)
+  * [Mobile connection](#mobile-connection)
 
 ## Overview
 Installing Synology Photos creates two folders:
@@ -189,3 +194,88 @@ report them as out of sync and give you an option to delete them locally to sync
    2. Hit the `More` hamburger menu at the bottom right
    3. Hit the `Out-of-sync changes` and review
    4. Hit the vertical elipse menu top right and select `Delete all`
+
+## Exposing over Pangolin
+Allows the Synology Photos mobile app to back up from anywhere without exposing the NAS publicly. The 
+phone connects with the Pangolin client to a private (VPN only) resource on the homelab's Newt site, 
+which hands the traffic to the homelab's Caddy, which proxies it to DSM on the LAN:
+
+```
+phone (Pangolin client) -> Pangolin VPS -> Newt (homelab) -> Caddy (homelab) -> DSM :5001
+```
+
+**NOTE** Pangolin only controls who can ***reach*** DSM. Every user still logs in with their own DSM 
+account, so the DSM account restrictions below are the real security boundary.
+
+### Caddy proxy and Pangolin resource
+Both live in the homelab's build time args, edit with `sops hosts/homelab/args.enc.yaml` in 
+`nixos-config`.
+
+1. Add a Caddy proxy for the VPN name next to the existing Synology entry
+   * `whichDomains` is omitted so it's only served on the primary domain, which must be the Pangolin 
+     instance's `pangolin.domain` else the build fails with `Caddy doesn't serve 'synology-vpn' ...`
+   * `tlsSkipVerify` because DSM only serves a self-signed cert, the LAN hop stays encrypted
+   ```yaml
+   host:
+     services:
+       native:
+         caddy:
+           proxies:
+             - subdomain: synology-vpn
+               host: 192.168.x.x
+               port: 5001
+               tlsSkipVerify: true
+   ```
+2. Add the private resource to the Newt instance
+   * The key must match the Caddy `subdomain` exactly
+   * No `users` or `roles` so access is controlled by `pangolin.defaultRoles`, make sure each user's 
+     Pangolin account has one of those roles
+   ```yaml
+         newt:
+           instances:
+             <inst>:
+               pangolin:
+                 resources:
+                   synology-vpn: { public: false, private: true }
+   ```
+3. Deploy with `./clu update system` on the homelab
+   * A failed `podman healthcheck run` unit during the switch is a harmless startup race as Newt is 
+     restarted with the new blueprint, it should report `(healthy)` within a minute
+4. Validate
+   ```bash
+   sudo podman ps --filter name=newt-a            # (healthy)
+   journalctl -u podman-newt-a | rg -i blueprint  # no "Blueprint application failed"
+   systemctl --failed                             # nothing listed
+   ```
+5. Check the Pangolin dashboard lists `synology-vpn` under the site's private resources
+
+### DSM configuration
+1. Trust the homelab as a proxy, ***do this before anyone logs in through it***
+   * Every request arrives from Caddy's IP so without this DSM's auto block would ban the homelab 
+     after a few bad passwords, locking everyone out
+   * Don't add the homelab to the auto block allow list instead as it disables brute force 
+     protection for everything coming through the proxy
+   1. Navigate to `Control Panel >Security >Trusted Proxies`
+   2. Add the homelab's LAN IP
+2. Restrict each user's applications
+   1. Navigate to `Control Panel >User & Group >User`
+   2. Select the user then click `Edit` then the `Applications` tab
+   3. Set `Synology Photos` and `SMB` to `Allow` and `DSM` to `Deny`
+3. Enable the user home service, required for the Personal Space
+   1. Navigate to `Control Panel >User & Group >Advanced`
+   2. Check `Enable user home service`
+4. Never log in as an admin through `synology-vpn`, use the LAN address and enable 2FA for admins
+
+### Mobile connection
+1. Install the `Pangolin` app, log in and connect
+2. Approve the new device in the Pangolin dashboard
+   * Until approved the client shows `connected` but the alias resolves to the VPS and fails
+3. Launch `Synology Photos`
+   1. Punch in `synology-vpn.<primary domain>:443`
+      * The `:443` is required, with `HTTPS` on Synology's apps default to port `5001`
+   2. Check `HTTPS`
+   3. Enter the user name and password then hit `Sign In`
+4. Configure backup as per [Mobile Backup](#mobile-backup)
+
+On the LAN AdGuard's `*.<domain>` wildcard resolves the same name straight to the homelab's Caddy, so 
+the same address works at home with Pangolin disconnected.
