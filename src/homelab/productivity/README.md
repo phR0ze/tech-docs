@@ -4,6 +4,7 @@
 - [.. up dir](../README.md)
 
 ### Linked pages
+- [Ghost](ghost/README.md)
 - [Nextcloud](nextcloud/README.md)
 - [OpenCloud](opencloud/README.md)
 - [Web Server](web_server/README.md)

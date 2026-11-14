@@ -158,6 +158,7 @@
   - [Homelab Media](homelab/media/README.md)
     - [Jellyfin](homelab/media/jellyfin/README.md)
   - [Homelab Productivity](homelab/productivity/README.md)
+    - [Ghost](homelab/productivity/ghost/README.md)
     - [Nextcloud](homelab/productivity/nextcloud/README.md)
       - [Nextcloud Office](homelab/productivity/nextcloud/nextcloud_office/README.md)
     - [OpenCloud](homelab/productivity/opencloud/README.md)
