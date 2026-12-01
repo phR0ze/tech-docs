@@ -11,6 +11,7 @@
     - [OpenCode](ai/harness/opencode/README.md)
   - [Models](ai/models/README.md)
   - [Providers](ai/providers/README.md)
+    - [Abliterated](ai/providers/abliterated/README.md)
   - [Routers](ai/routers/README.md)
     - [OpenRouter](ai/routers/openrouter/README.md)
     - [LiteLLM](ai/routers/litellm/README.md)

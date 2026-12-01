@@ -13,6 +13,9 @@ capabilities.
 - [DeepInfra](#deepinfra)
 - [SiliconFlow](#siliconflow)
 
+### Linked pages
+- [Abliterated](abliterated/README.md)
+
 ## Overview
 Inference is not a commodity: a provider that saves on token cost can end up costing more in
 engineering time if models get deprecated without warning, rate limits throttle an agent mid-run,
