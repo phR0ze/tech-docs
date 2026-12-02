@@ -2,20 +2,24 @@
 
 OpenCode is an open source AI CLI harness similar in nature to Claude Code CLI or Gemini CLI. Given
 that its open source it has some niceties that the others don't and is missing some features that the
-others have.
+others have. For a comparison with Hermes Agent, the other open model-agnostic harness, see
+[OpenCode vs Hermes Agent](../README.md#opencode-vs-hermes-agent).
 
 ### Quick Links
 - [.. up dir](..)
 - [Overview](#overview)
 - [Tips](#tips)
-  - [Hide side bar](#hide-side-bar)
+  - [Variants](#variants)
 - [Configure](#configure)
-  - [Keybindings](#keybindings)
-  - [Permissions](#permissions)
   - [Change the leader key sequence](#change-the-leader-key-sequence)
   - [State options](#state-options)
+  - [Keybindings](#keybindings)
+  - [Permissions](#permissions)
+    - [Permission keys](#permission-keys)
+    - [Permission examples](#permission-examples)
 - [Providers](#providers)
   - [OpenRouter](#openrouter)
+    - [Configure OpenRouter](#configure-openrouter)
   - [Google Vertex](#google-vertex)
 
 ## Overview

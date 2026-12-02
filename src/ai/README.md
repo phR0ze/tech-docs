@@ -16,6 +16,7 @@ AI technology is moving fast.
 - [Strategies](strategies/README.md)
 - [Harness](harness/README.md)
 - [Models](models/README.md)
+- [Orchestrators](orchestrators/README.md)
 - [Providers](providers/README.md)
 - [Routers](routers/README.md)
  
