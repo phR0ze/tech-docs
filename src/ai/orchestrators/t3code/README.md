@@ -62,6 +62,9 @@ Focused on code development not personal tasks
   - [Messaging](#messaging)
   - [Where each is stronger](#where-each-is-stronger)
 
+### Linked pages
+- [Read Aloud](read_aloud/README.md)
+
 ## Overview
 T3 Code doesn't ship its own model or resell tokens, it drives the provider CLIs you are already
 signed in to e.g. Claude Code, Codex, Cursor, OpenCode, Grok Build, Kiro, Pi or any ACP agent.
@@ -192,7 +195,7 @@ Claude's own settings can still require approval even in Full access.
 ## Voice transcription
 T3 Code can dictate into the composer, PR comments and diff annotations. The transcript lands in your
 draft for review and nothing is sent to an agent until you submit. Voice is off until you pick where
-the audio goes.
+the audio goes. To have replies spoken instead, see [Read Aloud](read_aloud/README.md).
 
 **References**
 * [T3 Code voice input docs](https://github.com/pingdotgg/t3code/blob/main/docs/user/voice-input.md)

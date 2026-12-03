@@ -13,6 +13,7 @@
   - [Models](ai/models/README.md)
   - [Orchestrators](ai/orchestrators/README.md)
     - [T3 Code](ai/orchestrators/t3code/README.md)
+      - [Read Aloud](ai/orchestrators/t3code/read_aloud/README.md)
     - [Orca](ai/orchestrators/orca/README.md)
     - [OpenBot](ai/orchestrators/openbot/README.md)
     - [Herdr](ai/orchestrators/herdr/README.md)
