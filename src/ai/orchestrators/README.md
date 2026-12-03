@@ -33,6 +33,8 @@ things a single session doesn't have:
 * Many parallel threads or subagents, often isolated in their own git worktrees
 * A persistent UI or messaging front end you can check in on from anywhere
 * Scheduling, long-term memory, and hand-off between agents or providers
+* Bring your own subscription: they typically drive the harness CLIs you're already signed in to
+  rather than reselling tokens
 
 A harness can have its own subagents (Hermes Agent and Claude Code both do) and still not be an
 orchestrator: the line is whether it coordinates *other* agents, or only copies of itself.

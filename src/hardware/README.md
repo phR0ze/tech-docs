@@ -7,5 +7,6 @@
 - [Accelerated Graphics](accelerated_graphics/README.md)
 - [Disk Drives](disk_drives/README.md)
 - [Printers](printers/README.md)
+- [Routers](routers/README.md)
 - [Storage](storage/README.md)
  

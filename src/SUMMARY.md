@@ -153,6 +153,8 @@
 - [Hardware](hardware/README.md)
   - [Graphics](hardware/graphics/README.md)
   - [Printers](hardware/printers/README.md)
+  - [Routers](hardware/routers/README.md)
+    - [eero](hardware/routers/eero.md)
   - [Storage](hardware/storage/README.md)
     - [USB](hardware/storage/usb/README.md)
     - [Backup](hardware/storage/backup/README.md)
