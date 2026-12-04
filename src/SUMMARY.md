@@ -10,6 +10,7 @@
     - [Gemini](ai/harness/gemini/README.md)
     - [Hermes Agent](ai/harness/hermes/README.md)
     - [OpenCode](ai/harness/opencode/README.md)
+  - [Local Hardware](ai/local_hardware/README.md)
   - [Models](ai/models/README.md)
   - [Orchestrators](ai/orchestrators/README.md)
     - [T3 Code](ai/orchestrators/t3code/README.md)
