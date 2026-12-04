@@ -8,6 +8,7 @@
     - [Copilot](ai/harness/copilot/README.md)
     - [Cursor](ai/harness/cursor/README.md)
     - [Gemini](ai/harness/gemini/README.md)
+    - [Goose](ai/harness/goose/README.md)
     - [Hermes Agent](ai/harness/hermes/README.md)
     - [OpenCode](ai/harness/opencode/README.md)
   - [Local Hardware](ai/local_hardware/README.md)

@@ -20,6 +20,7 @@ dekstop GUI apps.
 - [Copilot](copilot/README.md)
 - [Cursor](cursor/README.md)
 - [Gemini](gemini/README.md)
+- [Goose](goose/README.md)
 - [Hermes Agent](hermes/README.md)
 - [OpenCode](opencode/README.md)
 
@@ -28,10 +29,10 @@ dekstop GUI apps.
 ### Vendor vs open harnesses
 * ***Vendor harnesses*** — Claude Code, Codex, Gemini CLI, Copilot. Built by a model company around
   its own models, and usually the only sanctioned way to use that company's consumer subscription
-* ***Open harnesses*** — [OpenCode](opencode/README.md), [Hermes Agent](hermes/README.md). Open
-  source and model-agnostic: point them at any provider, a router such as OpenRouter, or a local
-  model. Mostly billed per token, though both can now borrow some subscriptions (see
-  [Claude subscriptions](#claude-subscriptions))
+* ***Open harnesses*** — [OpenCode](opencode/README.md), [Hermes Agent](hermes/README.md),
+  [Goose](goose/README.md). Open source and model-agnostic: point them at any provider, a router
+  such as OpenRouter, or a local model. Mostly billed per token, though all three can now borrow
+  some subscriptions (see [Claude subscriptions](#claude-subscriptions))
 
 A harness drives one session (plus its own subagents). Coordinating several harnesses is an
 [orchestrator's](../orchestrators/README.md) job.
@@ -52,24 +53,24 @@ on any model. They aim at different jobs:
 
 ### Feature comparison
 
-| Area | OpenCode | Hermes Agent
-| ---- | -------- | ------------
-| Maker | `anomalyco` | Nous Research
-| Built for | Coding | General assistant that improves over time
-| **Learning over time** | None; reads `AGENTS.md` (falls back to `CLAUDE.md`) and skills you write | **Writes its own skills, prunes them with a curator pass, keeps `MEMORY.md`/`USER.md` and pluggable memory backends**
-| Models | 75+ providers via models.dev; Ollama, LM Studio and vLLM auto-discovered | Any provider, with routing, fallback providers and rotating API-key pools
-| Subscriptions | GitHub Copilot, ChatGPT Plus/Pro, Claude via Claude Code, OpenCode Go | Claude via an experimental plugin, Nous Portal
-| Subagents | `build`/`plan` primaries, `general`/`explore` subagents in the background, depth 1 by default | `delegate_task`, up to 10 concurrent; shared Kanban board
-| Agent-to-agent messaging | Parent and child only | Delegation, Kanban comments, Bot Mode, A2A between machines
-| Scheduling | Automations (`v2.4.0`+): timer, cron or MCP event | Cron in natural language, results delivered to any platform
-| Where you use it | TUI, desktop (beta), web and mobile pairing, HTTP server and SDK, ACP | CLI, TUI, desktop, IDEs over ACP, OpenAI-compatible API, ~35 chat platforms
-| Coding tools | Worktree tools, 26 formatters, custom commands, GitHub `/opencode` action | Generic: terminal, `execute_code`, browser automation
-| Other tools | Web fetch/search, image and video generation, desktop browser | Browser automation, vision, image generation
-| Permissions | Ordered allow/ask/deny rules, admin policies; permissive by default | Config, profiles and managed-scope settings
-| Undo | `/undo` and `/redo` snapshots (needs git; shell side effects stay) | `/rollback` snapshots of the working folder
-| Voice | Experimental API only | Full voice mode, wake word, 10 TTS providers
-| Extending it | MCP (via Code Mode), plugins, skills, commands | MCP, plugins (tools, hooks, memory backends, context engines), skills marketplace
-| Telemetry | Nothing documented either way; opt-in OpenTelemetry export to your own collector | None, per the upstream FAQ
+| Area                     | OpenCode                                                                                      | Hermes Agent                                                                                                          |
+| ------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Maker                    | `anomalyco`                                                                                   | Nous Research                                                                                                         |
+| Built for                | Coding                                                                                        | General assistant that improves over time                                                                             |
+| **Learning over time**   | None; reads `AGENTS.md` (falls back to `CLAUDE.md`) and skills you write                      | **Writes its own skills, prunes them with a curator pass, keeps `MEMORY.md`/`USER.md` and pluggable memory backends** |
+| Models                   | 75+ providers via models.dev; Ollama, LM Studio and vLLM auto-discovered                      | Any provider, with routing, fallback providers and rotating API-key pools                                             |
+| Subscriptions            | GitHub Copilot, ChatGPT Plus/Pro, Claude via Claude Code, OpenCode Go                         | Claude via an experimental plugin, Nous Portal                                                                        |
+| Subagents                | `build`/`plan` primaries, `general`/`explore` subagents in the background, depth 1 by default | `delegate_task`, up to 10 concurrent; shared Kanban board                                                             |
+| Agent-to-agent messaging | Parent and child only                                                                         | Delegation, Kanban comments, Bot Mode, A2A between machines                                                           |
+| Scheduling               | Automations (`v2.4.0`+): timer, cron or MCP event                                             | Cron in natural language, results delivered to any platform                                                           |
+| Where you use it         | TUI, desktop (beta), web and mobile pairing, HTTP server and SDK, ACP                         | CLI, TUI, desktop, IDEs over ACP, OpenAI-compatible API, ~35 chat platforms                                           |
+| Coding tools             | Worktree tools, 26 formatters, custom commands, GitHub `/opencode` action                     | Generic: terminal, `execute_code`, browser automation                                                                 |
+| Other tools              | Web fetch/search, image and video generation, desktop browser                                 | Browser automation, vision, image generation                                                                          |
+| Permissions              | Ordered allow/ask/deny rules, admin policies; permissive by default                           | Config, profiles and managed-scope settings                                                                           |
+| Undo                     | `/undo` and `/redo` snapshots (needs git; shell side effects stay)                            | `/rollback` snapshots of the working folder                                                                           |
+| Voice                    | Experimental API only                                                                         | Full voice mode, wake word, 10 TTS providers                                                                          |
+| Extending it             | MCP (via Code Mode), plugins, skills, commands                                                | MCP, plugins (tools, hooks, memory backends, context engines), skills marketplace                                     |
+| Telemetry                | Nothing documented either way; opt-in OpenTelemetry export to your own collector              | None, per the upstream FAQ                                                                                            |
 
 ### Claude subscriptions
 Anthropic forbids third-party tools from using Claude subscription logins directly, so both

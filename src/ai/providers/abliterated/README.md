@@ -50,14 +50,14 @@ method they used, so "uncensored" does not always mean abliterated.
 ### Comparison
 Prices are US$ per 1M tokens, `input / output`.
 
-| Provider | KYC / signup | Payment | Example cost | Privacy claim |
-|---|---|---|---|---|
-| [Venice](https://venice.ai) | No ID check; email, or no account via wallet / `x402` | Card, crypto, USDC per request, staked `VVV` | `0.20 / 0.90` (Uncensored 1.2) | No prompt storage on *Private* models |
-| [Featherless](https://featherless.ai) | Email account | Card subscription | `$10`–`$75+`/mo flat | Never logs API prompts or completions |
-| [NanoGPT](https://nano-gpt.com) | None; no account or email needed | Card from `$1`, crypto from `$0.10`, Monero | `1.25 / 2.25` (GLM 5.3 Uncensored) | Logging off by default; optional zero-retention routing |
-| [abliteration.ai](https://abliteration.ai) | Email account | Prepaid from `$5`, plans from `$10`/mo | `3.00 / 5.00` (Large v2) | In memory only, no training |
-| [OpenRouter](https://openrouter.ai) | Email account | Card (Stripe), crypto (Coinbase) | `0.20 / 0.90` (Venice Uncensored) | Zero-retention option, depends on upstream |
-| [ArliAI](https://arliai.com) / Infermatic | Email account | Subscription | `$9`–`$160`/mo flat | No logs claimed |
+| Provider                                   | KYC / signup                                          | Payment                                      | Example cost                       | Privacy claim                                           |
+| ------------------------------------------ | ----------------------------------------------------- | -------------------------------------------- | ---------------------------------- | ------------------------------------------------------- |
+| [Venice](https://venice.ai)                | No ID check; email, or no account via wallet / `x402` | Card, crypto, USDC per request, staked `VVV` | `0.20 / 0.90` (Uncensored 1.2)     | No prompt storage on *Private* models                   |
+| [Featherless](https://featherless.ai)      | Email account                                         | Card subscription                            | `$10`–`$75+`/mo flat               | Never logs API prompts or completions                   |
+| [NanoGPT](https://nano-gpt.com)            | None; no account or email needed                      | Card from `$1`, crypto from `$0.10`, Monero  | `1.25 / 2.25` (GLM 5.3 Uncensored) | Logging off by default; optional zero-retention routing |
+| [abliteration.ai](https://abliteration.ai) | Email account                                         | Prepaid from `$5`, plans from `$10`/mo       | `3.00 / 5.00` (Large v2)           | In memory only, no training                             |
+| [OpenRouter](https://openrouter.ai)        | Email account                                         | Card (Stripe), crypto (Coinbase)             | `0.20 / 0.90` (Venice Uncensored)  | Zero-retention option, depends on upstream              |
+| [ArliAI](https://arliai.com) / Infermatic  | Email account                                         | Subscription                                 | `$9`–`$160`/mo flat                | No logs claimed                                         |
 
 ### Venice
 The best-known privacy-focused uncensored provider. Its API is OpenAI-compatible.
