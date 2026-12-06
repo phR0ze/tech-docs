@@ -48,6 +48,7 @@ the third-party accounts and keys, and the clicks in the Pangolin dashboard.
     - [Google as OAuth2 provider](#google-as-oauth2-provider)
     - [Case Study: Locking Down Vaultwarden](#case-study-locking-down-vaultwarden)
   - [Using the Pangolin API](#using-the-pangolin-api)
+  - [Monitoring](#monitoring)
   - [Configure Pangolin Client](#configure-pangolin-client)
     - [Android Client](#android-client)
     - [Linux CLI (NixOS)](#linux-cli-nixos)
@@ -61,6 +62,7 @@ the third-party accounts and keys, and the clicks in the Pangolin dashboard.
 * [Extension Client](extension_client/README.md)
 * [Vaultwarden Example](vault_example/README.md)
 * [Using the Pangolin API](api/README.md)
+* [Monitoring](monitoring/README.md)
 
 ## Overview
 Pangolin uses `Traefik` as its reverse proxy and `Gerbil` for `WireGuard tunnel management`. It runs
@@ -424,6 +426,11 @@ See [Using the Pangolin API](api/README.md). The key-gated integration API (port
 this setup. It can be enabled temporarily by hand - the module re-renders `config.yml` on every
 activation, which turns it back off - and reached over SSH at the container's bridge address, so
 3003 is never published.
+
+### Monitoring
+See [Monitoring](monitoring/README.md) for streaming Pangolin's audit logs (logins, admin changes,
+requests, client sessions) to a webhook receiver on the VPS, and for alert rule webhooks. **EE or
+Pangolin Cloud only.**
 
 ### Configure Pangolin Client
 
