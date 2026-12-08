@@ -177,6 +177,7 @@
     - [OpenCloud](homelab/productivity/opencloud/README.md)
     - [Web Server](homelab/productivity/web_server/README.md)
   - [Homelab Security](homelab/security/README.md)
+    - [Container Hardening](homelab/security/container_hardening/README.md)
   - [Utils](homelab/utils/README.md)
     - [AdGuard Home](homelab/utils/adguard/README.md)
     - [Homarr](homelab/utils/homarr/README.md)

@@ -26,6 +26,7 @@ of the network.
 - [Backups and Recovery](#backups-and-recovery)
 
 ### Linked pages
+- [Container Hardening](container_hardening/README.md)
 
 ## Threat Model
 Before exposing anything, decide *what* is being protected and from *whom*:
@@ -171,6 +172,9 @@ if it's ever compromised:
 * One Docker network per stack — don't let an exposed stack share a network with internal-only
   services
 * Never mount the Docker socket into an internet facing container
+
+See [Container Hardening](container_hardening/README.md) for the full set applied to a rootless
+podman service on NixOS, including egress containment and image pinning by digest.
 
 **References**
 * [10 Docker Security Best Practices for Self-Hosters](https://blog.byte-guard.net/docker-security-best-practices/)
