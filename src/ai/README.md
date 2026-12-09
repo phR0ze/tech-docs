@@ -20,6 +20,7 @@ AI technology is moving fast.
 - [Orchestrators](orchestrators/README.md)
 - [Providers](providers/README.md)
 - [Routers](routers/README.md)
+- [Software Factory](software_factory/README.md)
  
 ## Overview
 AI is predicted to be a golden age of innovation rivaling Cloud, Mobile possibly Internet:

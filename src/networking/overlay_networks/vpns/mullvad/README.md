@@ -15,7 +15,7 @@ standard for safe VPN use i.e. regular no log audits, etc...
 
 **References**
 * [Mullvad demo](https://www.youtube.com/watch?v=Z9y29Wxo060)
-<RightMouse>
+
 ### Registration
 Mullvad offers anonymous registration. They don't require your personal information to create an 
 account. They generate an account number and that is it. You can then login and add time to your 

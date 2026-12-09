@@ -26,6 +26,7 @@
   - [Routers](ai/routers/README.md)
     - [OpenRouter](ai/routers/openrouter/README.md)
     - [LiteLLM](ai/routers/litellm/README.md)
+  - [Software Factory](ai/software_factory/README.md)
   - [Strategies](ai/strategies/README.md)
     - [Agents](ai/strategies/agents/README.md)
     - [Skills](ai/strategies/skills/README.md)
