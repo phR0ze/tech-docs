@@ -20,6 +20,7 @@
     - [OpenBot](ai/orchestrators/openbot/README.md)
     - [Herdr](ai/orchestrators/herdr/README.md)
     - [Paseo](ai/orchestrators/paseo/README.md)
+    - [Cloudroom](ai/orchestrators/cloudroom/README.md)
   - [Providers](ai/providers/README.md)
     - [Abliterated](ai/providers/abliterated/README.md)
   - [Routers](ai/routers/README.md)
