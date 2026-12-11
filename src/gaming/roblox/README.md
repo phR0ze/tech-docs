@@ -15,9 +15,13 @@ to buy them.
   - [Waydroid](#waydroid)
   - [Sober](#sober)
   - [Wine](#wine)
+  - [Roblox Studio](#roblox-studio)
+- [Games](#games)
+  - [Arsenal](#arsenal)
+  - [Rivals](#rivals)
 
 ### Linked pages
-- []()
+- [Roblox Studio](studio/README.md)
 
 ## Overview
 Roblox is free to create an account but avatar items, in-game perks, passes and more cost real money 
@@ -58,14 +62,15 @@ There are several Wine based approaches using vanilla ****Wine**** or with custo
 Wine-based solutions due claiming anti-cheat concerns. Community feedback confirms that by early
 2024 Roblox stopped working via Wine based methods.
 
+### Roblox Studio
+The Wine block only affects the Roblox player. ***Roblox Studio*** still runs under Wine via
+***Vinegar***; see [Roblox Studio](studio/README.md).
+
 ## Games
 Many different games are available on Roblox. Some you have to pay for access using currancy others 
 are free to play. Creators have the option of charging for play. It has become quite lucrative with 
 so many kids playing and paying for games.
 
-### 99 nights in the forest
-
 ### Arsenal
 
 ### Rivals
-
