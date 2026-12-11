@@ -152,6 +152,7 @@
   - [Minecraft](gaming/minecraft/README.md)
   - [Roblox](gaming/roblox/README.md)
     - [Roblox Studio](gaming/roblox/studio/README.md)
+    - [Rojo](gaming/roblox/rojo/README.md)
   - [Steam](gaming/steam/README.md)
   - [Warcraft2](gaming/warcraft2/README.md)
   - [Wine](gaming/wine/README.md)

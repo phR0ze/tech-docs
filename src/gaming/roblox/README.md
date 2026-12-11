@@ -22,6 +22,7 @@ to buy them.
 
 ### Linked pages
 - [Roblox Studio](studio/README.md)
+- [Rojo](rojo/README.md)
 
 ## Overview
 Roblox is free to create an account but avatar items, in-game perks, passes and more cost real money 
@@ -64,7 +65,8 @@ Wine-based solutions due claiming anti-cheat concerns. Community feedback confir
 
 ### Roblox Studio
 The Wine block only affects the Roblox player. ***Roblox Studio*** still runs under Wine via
-***Vinegar***; see [Roblox Studio](studio/README.md).
+***Vinegar***; see [Roblox Studio](studio/README.md). To write the code outside Studio and keep it
+in git, see [Rojo](rojo/README.md).
 
 ## Games
 Many different games are available on Roblox. Some you have to pay for access using currancy others 
