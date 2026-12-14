@@ -5,5 +5,6 @@
 
 ### Linked pages
 * [Github](github/README.md)
+* [Self-Hosted Git](self_hosted/README.md)
 
 

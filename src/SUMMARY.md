@@ -115,6 +115,8 @@
     - [Github](development/version_control/github/README.md)
       - [Pull Panda](development/version_control/github/pull_panda/README.md)
     - [Gitlab](development/version_control/gitlab/README.md)
+    - [Self-Hosted Git](development/version_control/self_hosted/README.md)
+      - [Gitea](development/version_control/self_hosted/gitea/README.md)
   - [Web](development/web/README.md)
     - [CSS](development/web/css/README.md)
     - [BFF](development/web/bff/README.md)
