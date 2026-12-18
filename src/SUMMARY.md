@@ -11,6 +11,7 @@
     - [Goose](ai/harness/goose/README.md)
     - [Hermes Agent](ai/harness/hermes/README.md)
     - [OpenCode](ai/harness/opencode/README.md)
+    - [Pi](ai/harness/pi/README.md)
   - [Local Hardware](ai/local_hardware/README.md)
   - [MCP](ai/mcp/README.md)
   - [Models](ai/models/README.md)

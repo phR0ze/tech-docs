@@ -23,16 +23,18 @@ dekstop GUI apps.
 - [Goose](goose/README.md)
 - [Hermes Agent](hermes/README.md)
 - [OpenCode](opencode/README.md)
+- [Pi](pi/README.md)
 
 ## Overview
 
 ### Vendor vs open harnesses
 * ***Vendor harnesses*** — Claude Code, Codex, Gemini CLI, Copilot. Built by a model company around
   its own models, and usually the only sanctioned way to use that company's consumer subscription
-* ***Open harnesses*** — [OpenCode](opencode/README.md), [Hermes Agent](hermes/README.md),
-  [Goose](goose/README.md). Open source and model-agnostic: point them at any provider, a router
-  such as OpenRouter, or a local model. Mostly billed per token, though all three can now borrow
-  some subscriptions (see [Claude subscriptions](#claude-subscriptions))
+* ***Open harnesses*** — [OpenCode](opencode/README.md), [Pi](pi/README.md),
+  [Hermes Agent](hermes/README.md), [Goose](goose/README.md). Open source and model-agnostic:
+  point them at any provider, a router such as OpenRouter, or a local model. Mostly billed per
+  token, though all of them can now borrow some subscriptions (see
+  [Claude subscriptions](#claude-subscriptions))
 
 A harness drives one session (plus its own subagents). Coordinating several harnesses is an
 [orchestrator's](../orchestrators/README.md) job.
